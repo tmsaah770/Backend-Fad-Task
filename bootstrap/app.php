@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->validateCsrfTokens(except: [
+            'login',
+            'api/login',
+            'tasks',
+            'api/tasks',
+            '*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
